@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Journal</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Firebase v8.3.2 -->
+  <script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-firestore.js"></script>
+</head>
+
+<body>
+
+<header class="top-bar">
+  <h1>Journal</h1>
+  <button id="addBtn">＋</button>
+</header>
+
+<main class="container">
+  <div class="calendar-header">
+    <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+    <span id="monthLabel"></span>
+    <button class="nav-btn" onclick="changeMonth(1)">›</button>
+  </div>
+
+  <div id="calendar" class="calendar-grid"></div>
+</main>
+
+<!-- PASSWORD MODAL -->
+<div class="modal" id="passwordModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('passwordModal')">×</button>
+    <h2>Enter Password</h2>
+
+    <div class="password-field">
+      <input id="passwordInput" type="password" placeholder="Password" />
+      <span class="eye" onclick="togglePassword()">👁</span>
+    </div>
+
+    <button class="primary-btn" onclick="confirmPassword()">Continue</button>
+  </div>
+</div>
+
+<!-- ENTRIES LIST MODAL -->
+<div class="modal" id="entriesModal">
+  <div class="modal-box large">
+    <button class="close" onclick="closeModal('entriesModal')">×</button>
+    <h2 id="entriesTitle"></h2>
+    <div id="entriesList" class="entry-cards"></div>
+  </div>
+</div>
+
+<!-- ENTRY VIEW MODAL -->
+<div class="modal" id="entryModal">
+  <div class="modal-box large scroll">
+    <button class="close" onclick="closeModal('entryModal')">×</button>
+    <div id="entryContent"></div>
+  </div>
+</div>
+
+<!-- ADD ENTRY MODAL -->
+<div class="modal" id="addModal">
+  <div class="modal-box large scroll">
+    <button class="close" onclick="closeModal('addModal')">×</button>
+
+    <h2>New Entry</h2>
+
+    <input id="title" placeholder="Title" />
+    <textarea id="journal" placeholder="Main journal entry"></textarea>
+
+    <div class="row">
+      <select id="mode">
+        <option value="self">To myself</option>
+        <option value="kesia">To kesia</option>
+      </select>
+      <input id="mood" placeholder="Mood 😊" />
+      <select id="rating">
+        <option value="">Rating</option>
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6</option>
+        <option>7</option><option>8</option><option>9</option>
+        <option>10</option>
+      </select>
+    </div>
+
+    <textarea id="remarks" placeholder="Ending remarks"></textarea>
+
+    <h3>Points Flow</h3>
+    <div class="row">
+      <input id="pointValue" type="number" placeholder="+5 / -3" />
+      <input id="pointReason" placeholder="Reason" />
+      <button class="secondary-btn" onclick="addPoint()">Add</button>
+    </div>
+
+    <ul id="pointsList" class="points-list"></ul>
+    <p class="total-points">Total: <span id="pointsTotal">0</span></p>
+
+    <button class="primary-btn" onclick="saveNote()">Save Entry</button>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="modal" id="deleteModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('deleteModal')">×</button>
+    <h2>Delete entry?</h2>
+    <p>This cannot be undone.</p>
+    <input id="deletePassword" type="password" placeholder="Enter password" />
+    <button class="primary-btn" onclick="confirmDelete()">Delete permanently</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+<!-- SPOTIFY PLAYER -->
+<div id="spotify-player">
+  <iframe
+    id="spotifyFrame"
+    src="https://open.spotify.com/embed/playlist/4Wp7AZQm57GFEKvXHdvxKs"
+    width="300"
+    height="152"
+    frameborder="0"
+    allow="encrypted-media; clipboard-write; picture-in-picture"
+    loading="lazy">
+  </iframe>
+</div>
+
+
+<script src="scripts.js"></script>
+</body>
+</html>
+  

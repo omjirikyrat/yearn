@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f1117;
+  color: #e6e6e6;
+}
+
+/* HEADER */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #141824;
+  border-bottom: 1px solid #1f2433;
+}
+
+#addBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #3b82f6;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* MAIN */
+.container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* CALENDAR */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.day-cell {
+  aspect-ratio: 1 / 1;
+  background: #141824;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.day-cell:hover {
+  background: #1b2032;
+  transform: translateY(-2px);
+}
+
+/* MODALS */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-box {
+  background: #141824;
+  border-radius: 18px;
+  padding: 26px;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.modal-box.large {
+  max-width: 720px;
+}
+
+.modal-box.scroll {
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* INPUTS */
+input, textarea, select {
+  width: 100%;
+  background: #0f1117;
+  border: 1px solid #1f2433;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #e6e6e6;
+  margin-top: 10px;
+}
+
+textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+/* ROW */
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+/* BUTTONS */
+.primary-btn {
+  margin-top: 16px;
+  background: #3b82f6;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  background: #1f2937;
+  border: none;
+  color: #e6e6e6;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ENTRY CARDS */
+.entry-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.entry-card {
+  background: #0f1117;
+  border-radius: 16px;
+  padding: 14px;
+  position: relative;
+  cursor: pointer;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+/* PASSWORD */
+.password-field {
+  position: relative;
+}
+
+.password-field .eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  padding: 12px 18px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+/* SPOTIFY */
+#spotify-player {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  opacity: 0.25;
+  transition: opacity 0.3s;
+  z-index: 5;
+}
+
+#spotify-player:hover {
+  opacity: 1;
+}
+
+#spotify-player iframe {
+  border-radius: 14px;
+}
